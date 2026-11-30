@@ -1,4 +1,5 @@
 {% load static %}
+{% load permissoes_tags %}
 {% load l10n %}
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -51,9 +52,12 @@
                     <td>{{ venda.valorVenda|floatformat:2 }}</td>
                     <td>{{ venda.total_a_receber|floatformat:2 }}</td>
                     <td>
+                    {% pode_ver 'Contas.view_conta' as pode_ver_conta %}
+                    {% if pode_ver_conta %}
                       <a href="#" class="openModalLink" data-id="{{ venda.idVenda }}">
                         <img src="{% static 'img/icons/dollar-square.svg' %}" alt="img">
                       </a>
+                    {%endif%}
                     </td>
                     <td>
                       <table class="table table-sm table-borderless mb-0">

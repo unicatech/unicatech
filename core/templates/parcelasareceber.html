@@ -67,9 +67,12 @@
                           <td>{{ recebimento.data }}</td>
                           <td>{{ recebimento.Credito }}</td>
                           <td>
+                          {% pode_ver 'Contas.view_conta' as pode_ver_conta %}
+                          {% if pode_ver_conta %}
                             <a class="me-3" href="/parcelasareceber/?id={{ recebimento.identificador_parcela }}&funcao=apagar">
                               <img src="{% static 'img/icons/delete.svg' %}" alt="img">
                             </a>
+                          {%endif%}
                           </td>
                         </tr>
                         {% endfor %}

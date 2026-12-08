@@ -193,24 +193,16 @@
 </div>
 
 {% include 'footer.html' %}
-
 <script>
-console.log('LISTARSERVICOS TEMPLATE SCRIPT EXECUTED');
-
 $(document).ready(function () {
-
-    console.log('TABLE FOUND:', $('#tabela-vendas').length);
-
     $('#tabela-vendas').DataTable({
         autoWidth: false,
+        sDom: 'fBtlpi',
         columnDefs: [
             { targets: 1, width: '9%' },
-            { targets: 4, width: '25%' }
+            { targets: 4, width: '15%' }
         ]
     });
-
-    console.log('DATATABLE INITIALIZED');
-
 });
 </script>
 

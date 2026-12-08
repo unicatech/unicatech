@@ -205,9 +205,10 @@
 $(document).ready(function () {
     $('#tabela-vendas').DataTable({
         autoWidth: false,
+        sDom: 'fBtlpi',
         columnDefs: [
             { targets: 1, width: '9%' },
-            { targets: 4, width: '25%' }
+            { targets: 4, width: '15%' }
         ]
     });
 });

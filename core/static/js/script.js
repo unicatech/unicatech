@@ -105,32 +105,6 @@ $(document).ready(function(){
 		});
 	}
 
-	// Datatable (datanew)
-	if($('.datanew').length > 0) {
-		$('.datanew').DataTable({
-			"bFilter": true,
-			"sDom": 'fBtlpi',
-			'pagingType': 'numbers',
-			"ordering": true,
-			"language": dtLang,
-			initComplete: (settings, json)=>{
-				$('.dataTables_filter').appendTo('#tableSearch');
-				$('.dataTables_filter').appendTo('.search-input');
-			},
-		});
-	}
-
-	// Datatable padrão
-	if($('.datatable').length > 0) {
-		$('.datatable').each(function () {
-			if (!$.fn.DataTable.isDataTable(this)) {
-				$(this).DataTable({
-					"bFilter": false,
-					"language": dtLang
-				});
-			}
-		});
-	}
 
 	// Image upload preview
 	function readURL(input) {

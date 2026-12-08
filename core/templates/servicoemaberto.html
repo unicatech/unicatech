@@ -202,6 +202,17 @@
 
 {% include 'footer.html' %}
 <script>
+$(document).ready(function () {
+    $('#tabela-vendas').DataTable({
+        autoWidth: false,
+        columnDefs: [
+            { targets: 1, width: '9%' },
+            { targets: 4, width: '25%' }
+        ]
+    });
+});
+</script>
+<script>
 function somarSubtotaisDaModal(modalElement) {
   let total = 0;
 

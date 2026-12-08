@@ -76,6 +76,8 @@
     div.dataTables_wrapper div.dataTables_filter label::before {
       content:"Buscar"; font-size:0.95rem; font-weight:600; color:#fd7e14; margin-right:4px;
     }
+
+
   </style>
 </head>
 <body>
@@ -136,7 +138,7 @@
           📋 Serviços
         </h5>
         <div class="table-responsive">
-          <table class="table datanew" id="tabela-vendas">
+          <table class="table datanew custom-datatable" id="tabela-vendas">
             <thead>
               <tr>
                 <th></th>
@@ -191,6 +193,27 @@
 </div>
 
 {% include 'footer.html' %}
+
+<script>
+console.log('LISTARSERVICOS TEMPLATE SCRIPT EXECUTED');
+
+$(document).ready(function () {
+
+    console.log('TABLE FOUND:', $('#tabela-vendas').length);
+
+    $('#tabela-vendas').DataTable({
+        autoWidth: false,
+        columnDefs: [
+            { targets: 1, width: '9%' },
+            { targets: 4, width: '25%' }
+        ]
+    });
+
+    console.log('DATATABLE INITIALIZED');
+
+});
+</script>
+
 <script>
 function somarSubtotaisDaModal(modalElement) {
   let total = 0;

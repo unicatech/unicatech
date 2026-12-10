@@ -37,6 +37,21 @@ $(document).ready(function(){
 		}
 	};
 
+	// Global DataTables initialization
+$('.datanew').not('.datatable-local').each(function () {
+    $(this).DataTable({
+        bFilter: true,
+        sDom: 'fBtlpi',
+        pagingType: 'numbers',
+        ordering: true,
+        language: dtLang,
+        initComplete: function (settings, json) {
+            $('.dataTables_filter').appendTo('#tableSearch');
+            $('.dataTables_filter').appendTo('.search-input');
+        }
+    });
+});
+
 	// Page Content Height Resize
 	$(window).resize(function () {
 		if ($('.page-wrapper').length > 0) {

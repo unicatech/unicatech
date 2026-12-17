@@ -149,9 +149,20 @@ class ListarServicosView(LoginRequiredMixin,TemplateView):
 
         hoje = timezone.now().date()
         seis_meses_atras = hoje - timedelta(days=180)
+
         if self.request.resolver_match.url_name == "servicoemaberto":
             servicos = Servico.objects.filter(ativo=True, criados__gte=seis_meses_atras).order_by(
                 '-identificador_servico')
+            try:
+                context['identificador_servico_filtro'] = self.request.GET["identificador_servico"]
+            except:
+                pass
+
+            try:
+                context['identificador_servico_filtro'] = self.request.GET["identificador_servico_filtro"]
+            except:
+                pass
+
         if self.request.resolver_match.url_name == "listarservicos":
             servicos = Servico.objects.filter(ativo=False, criados__gte=seis_meses_atras).order_by(
                 '-identificador_servico')
@@ -162,7 +173,7 @@ class ListarServicosView(LoginRequiredMixin,TemplateView):
         for servico in servicos:
             if identificador_servico != servico.identificador_servico:
                 servico_identificado = Servico.objects.filter(identificador_servico=servico.identificador_servico,ativo=True).order_by('-identificador_servico')
-                valor_servico_total = 0
+                valor_servico_total = 0#
                 for servico in servico_identificado:
                     valor_servico_total = valor_servico_total + servico.preco_servico
 
@@ -180,6 +191,7 @@ class ListarServicosView(LoginRequiredMixin,TemplateView):
                 )
                 identificador_servico = servico.identificador_servico
 
+      #  context['servico_editado'] = self.request.GET["identificador_servico"]
         context['listar_servicos'] = listar_servicos_template
 
         return(context)

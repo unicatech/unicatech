@@ -130,7 +130,7 @@
       </div>
     </div>
 
-    <!-- 📋 Lista de Vendas -->
+    <!-- 📋 Lista de Vendas  -->
     <div class="card">
       <div class="card-body">
         <h5 style="font-weight:600;color:#343a40;border-left:4px solid #fd7e14;padding-left:10px;margin-bottom:1rem;">
@@ -202,6 +202,7 @@
 
 {% include 'footer.html' %}
 <script>
+
 $(document).ready(function () {
     $('#tabela-vendas').DataTable({
         autoWidth: false,
@@ -229,12 +230,24 @@ $(document).ready(function () {
             }
         },
 
+        initComplete: function () {
+            const api = this.api();
+            const termo = '{{ identificador_servico_filtro|default:"VAZIO"|escapejs }}';
+
+            api.search(termo).draw();
+
+            $(api.table().container())
+                .find('div.dataTables_filter input')
+                .val(termo);
+        },
+
         columnDefs: [
             { targets: 1, width: '9%' },
             { targets: 4, width: '15%' }
         ]
     });
 });
+
 </script>
 
 <script>

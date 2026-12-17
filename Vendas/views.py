@@ -408,7 +408,7 @@ class FazerVendasView(TemplateView):
                 )
                 alerta.save()
             if identificador_servico != []:
-                return HttpResponseRedirect('/servicoemaberto/?peca_adicionada=1', context)
+                return HttpResponseRedirect(f'/servicoemaberto/?peca_adicionada=1&identificador_servico_filtro={identificador_servico[0]}', context)
 
             return HttpResponseRedirect('/' + tipo_produto[0] + '/?venda_realizada=1', context)
 

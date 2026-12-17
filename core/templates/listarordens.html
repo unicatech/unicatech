@@ -197,6 +197,57 @@
 </div>
 
 {% include 'footer.html' %}
+
+<script>
+
+$(document).ready(function () {
+    $('#tabela-vendas').DataTable({
+        autoWidth: false,
+        bFilter: true,
+        sDom: 'fBtlpi',
+        pagingType: 'numbers',
+        ordering: true,
+
+        language: {
+            emptyTable: "Nenhum registro disponível na tabela",
+            info: "Mostrando _START_ até _END_ de _TOTAL_ registros",
+            infoEmpty: "Mostrando 0 até 0 de 0 registros",
+            infoFiltered: "(filtrado de _MAX_ registros no total)",
+            lengthMenu: "Mostrar _MENU_ registros por página",
+            loadingRecords: "Carregando...",
+            processing: "Processando...",
+            search: "",
+            searchPlaceholder: "Pesquisar...",
+            zeroRecords: "Nenhum registro encontrado",
+            paginate: {
+                first: "Primeiro",
+                last: "Último",
+                next: "Próximo",
+                previous: "Anterior"
+            }
+        },
+
+        initComplete: function () {
+            const api = this.api();
+            const termo = '{{ identificador_servico_filtro|default:""|escapejs }}';
+
+            api.search(termo).draw();
+
+            $(api.table().container())
+                .find('div.dataTables_filter input')
+                .val(termo);
+        },
+
+        columnDefs: [
+            { targets: 1, width: '9%' },
+            { targets: 4, width: '15%' }
+        ]
+    });
+});
+
+</script>
+
+
 <script>
 function somarSubtotaisDaModal(modalElement) {
   let total = 0;
